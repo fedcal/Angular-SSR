@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import {Component, inject} from '@angular/core';
+import {Localstorage} from '../core/localstorage';
 
 @Component({
   selector: 'app-demo5',
@@ -11,5 +12,8 @@ import { Component } from '@angular/core';
   styles: ``
 })
 export default class Demo5 {
-
+  localStorageService = inject(Localstorage)
+  constructor() {
+    console.log(this.localStorageService.getItem('token'))
+  }
 }
